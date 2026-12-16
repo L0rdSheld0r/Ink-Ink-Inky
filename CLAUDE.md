@@ -7,8 +7,8 @@ Platzhalter sind mit `TODO:` markiert und werden ergänzt, sobald die Infos fest
 
 - **Spiel:** Tattoo Shop Simulator – Simulationsspiel, in dem man ein eigenes Tattoo-Studio aufbaut und führt.
 - **Kernidee:** `TODO:` Kern-Gameplay-Loop beschreiben (z. B. Kunden empfangen, Motive entwerfen, tätowieren, Studio erweitern).
-- **Engine:** Unreal Engine 5 – `TODO:` genaue Version eintragen (z. B. 5.5).
-- **3D-Assets:** Blender – `TODO:` Version eintragen.
+- **Engine:** Unreal Engine 5.9 (installiert unter `G:\EpicGames\UE_5.9`), Blueprint-Projekt.
+- **3D-Assets:** Blender 5.3.1 (installiert unter `G:\Blender`).
 - **Zielplattform:** Windows, Vertrieb über Steam (`TODO:` Steam-App-ID, sobald vorhanden).
 - **Entwicklungsrechner:** Windows-PC.
 
@@ -21,7 +21,7 @@ Platzhalter sind mit `TODO:` markiert und werden ergänzt, sobald die Infos fest
 
 ## Ordnerstruktur
 
-`TODO:` anpassen, sobald das Unreal-Projekt angelegt ist. Geplant:
+Das Unreal-Projekt liegt in der Repo-Wurzel. Die Content-Unterordner werden angelegt, sobald dort Assets entstehen.
 
 ```
 /                         Repo-Wurzel = Unreal-Projektordner
@@ -39,6 +39,7 @@ Platzhalter sind mit `TODO:` markiert und werden ergänzt, sobald die Infos fest
 │   ├── Audio/
 │   └── Maps/             L_ Level
 ├── SourceArt/            Blender-Quelldateien (.blend) und Rohtexturen
+├── Tools/                Pipeline-Skripte (Blender/, Unreal/)
 └── Docs/                 Design-Dokumente, Notizen
 ```
 
@@ -70,9 +71,10 @@ Asset-Namen in PascalCase, ohne Leerzeichen und Umlaute: `SM_TattooChair`, `BP_C
 
 ## Build und Test
 
-`TODO:` ergänzen, sobald das Projekt angelegt ist. Übliche Schritte:
-
 - **Öffnen:** `TattooShopSimulator.uproject` doppelklicken (bei C++ vorher „Generate Visual Studio project files“).
+- **Headless-Check (ohne Editor-Fenster):**
+  `G:\EpicGames\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe TattooShopSimulator.uproject -run=pythonscript -script="<pfad/zum/skript.py> <args>" -unattended -nosplash -NullRHI -stdout`
+  Pfade im `-script`-Argument mit `/` schreiben, sonst gehen Backslashes verloren. Python-Plugin ist im Projekt aktiv; `unreal.log` erscheint mit `-stdout` nicht, für sichtbare Ausgaben `unreal.log_warning` nehmen.
 - **Starten:** Im Editor „Play“ (PIE).
 - **Packen:** Plattformen → Windows → Paket erstellen, Konfiguration *Shipping* für Releases.
 - Claude läuft in der Cloud ohne Unreal. Builds, Tests und Editor-Aufgaben laufen auf Shellys PC (per Remote Control).
@@ -80,7 +82,8 @@ Asset-Namen in PascalCase, ohne Leerzeichen und Umlaute: `SM_TattooChair`, `BP_C
 ## Git-Regeln
 
 - **Nie direkt auf `main` pushen.** Änderungen immer über Branch + Pull Request.
-- **Git LFS** für große Binärdateien: `.uasset`, `.umap`, `.fbx`, `.blend`, `.png`, `.tga`, `.psd`, `.wav`, `.mp3`. Keine dieser Dateien ohne LFS committen.
+- Git auf Shellys PC kommt aus GitHub Desktop und ist nicht im PATH: `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe` (Git LFS ist dabei).
+- **Git LFS** für große Binärdateien (Regeln in `.gitattributes`): `.uasset`, `.umap`, `.fbx`, `.blend`, `.png`, `.tga`, `.psd`, `.wav`, `.mp3`. Keine dieser Dateien ohne LFS committen.
 - Binärdateien (`.uasset`, `.umap`) lassen sich nicht mergen: vor dem Bearbeiten absprechen bzw. LFS-Locking nutzen.
 - Keine generierten Ordner committen (siehe oben).
 - Commit-Nachrichten kurz, englisch, im Imperativ: `Add tattoo chair mesh`.
@@ -93,6 +96,10 @@ Asset-Namen in PascalCase, ohne Leerzeichen und Umlaute: `SM_TattooChair`, `BP_C
 - **Ursprung:** Pivot am Boden in der Mitte des Objekts; Transforms vor dem Export anwenden (Strg+A).
 - **Kollision:** einfache Kollision als `UCX_<MeshName>` mitexportieren.
 - **Ablage:** `.blend` in `SourceArt/<Kategorie>/`, Import nach `Content/<Kategorie>/`.
+- **Skripte (headless, getestet):**
+  - Export: `G:\Blender\blender.exe -b <datei.blend> --python Tools/Blender/export_fbx.py -- <ausgabe.fbx>`
+  - Import: `UnrealEditor-Cmd.exe TattooShopSimulator.uproject -run=pythonscript -script="Tools/Unreal/import_fbx.py <datei.fbx> /Game/Meshes"`
+  - Test: Würfel 1 × 1 × 2 m in Blender ergibt in Unreal 100 × 100 × 200 cm, Pivot am Boden.
 - `TODO:` Polygon-Budget und Texturauflösung festlegen.
 
 ## Hinweise für Claude
