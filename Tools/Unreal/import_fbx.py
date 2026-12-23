@@ -1,7 +1,7 @@
 """Import an FBX as static mesh into the project (run inside Unreal's Python).
 
 Usage (headless):
-    UnrealEditor-Cmd.exe TattooShopSimulator.uproject -run=pythonscript
+    UnrealEditor-Cmd.exe InkInkInky.uproject -run=pythonscript
         -script="Tools/Unreal/import_fbx.py <file.fbx> /Game/Meshes"
 """
 import sys

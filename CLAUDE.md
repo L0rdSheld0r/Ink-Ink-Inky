@@ -1,11 +1,11 @@
-# CLAUDE.md – Tattoo Shop Simulator
+# CLAUDE.md – Ink Ink Inky
 
 Diese Datei gibt Claude (und anderen Mitwirkenden) den Kontext für dieses Repo.
 Platzhalter sind mit `TODO:` markiert und werden ergänzt, sobald die Infos feststehen.
 
 ## Projekt-Kurzinfo
 
-- **Spiel:** Tattoo Shop Simulator – Simulationsspiel, in dem man ein eigenes Tattoo-Studio aufbaut und führt.
+- **Spiel:** Ink Ink Inky (Arbeitstitel war „Tattoo Shop Simulator“) – Simulationsspiel, in dem man ein eigenes Tattoo-Studio aufbaut und führt.
 - **Kernidee:** `TODO:` Kern-Gameplay-Loop beschreiben (z. B. Kunden empfangen, Motive entwerfen, tätowieren, Studio erweitern).
 - **Engine:** Unreal Engine 5.9 (installiert unter `G:\EpicGames\UE_5.9`), Blueprint-Projekt.
 - **3D-Assets:** Blender 5.3.1 (installiert unter `G:\Blender`).
@@ -25,7 +25,7 @@ Das Unreal-Projekt liegt in der Repo-Wurzel. Die Content-Unterordner werden ange
 
 ```
 /                         Repo-Wurzel = Unreal-Projektordner
-├── TattooShopSimulator.uproject
+├── InkInkInky.uproject
 ├── Config/               Unreal-Konfiguration (.ini)
 ├── Source/               C++-Code (falls verwendet)
 ├── Content/              Unreal-Assets
@@ -71,9 +71,9 @@ Asset-Namen in PascalCase, ohne Leerzeichen und Umlaute: `SM_TattooChair`, `BP_C
 
 ## Build und Test
 
-- **Öffnen:** `TattooShopSimulator.uproject` doppelklicken (bei C++ vorher „Generate Visual Studio project files“).
+- **Öffnen:** `InkInkInky.uproject` doppelklicken (bei C++ vorher „Generate Visual Studio project files“).
 - **Headless-Check (ohne Editor-Fenster):**
-  `G:\EpicGames\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe TattooShopSimulator.uproject -run=pythonscript -script="<pfad/zum/skript.py> <args>" -unattended -nosplash -NullRHI -stdout`
+  `G:\EpicGames\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe InkInkInky.uproject -run=pythonscript -script="<pfad/zum/skript.py> <args>" -unattended -nosplash -NullRHI -stdout`
   Pfade im `-script`-Argument mit `/` schreiben, sonst gehen Backslashes verloren. Python-Plugin ist im Projekt aktiv; `unreal.log` erscheint mit `-stdout` nicht, für sichtbare Ausgaben `unreal.log_warning` nehmen.
 - **Starten:** Im Editor „Play“ (PIE).
 - **Packen:** Plattformen → Windows → Paket erstellen, Konfiguration *Shipping* für Releases.
@@ -98,7 +98,7 @@ Asset-Namen in PascalCase, ohne Leerzeichen und Umlaute: `SM_TattooChair`, `BP_C
 - **Ablage:** `.blend` in `SourceArt/<Kategorie>/`, Import nach `Content/<Kategorie>/`.
 - **Skripte (headless, getestet):**
   - Export: `G:\Blender\blender.exe -b <datei.blend> --python Tools/Blender/export_fbx.py -- <ausgabe.fbx>`
-  - Import: `UnrealEditor-Cmd.exe TattooShopSimulator.uproject -run=pythonscript -script="Tools/Unreal/import_fbx.py <datei.fbx> /Game/Meshes"`
+  - Import: `UnrealEditor-Cmd.exe InkInkInky.uproject -run=pythonscript -script="Tools/Unreal/import_fbx.py <datei.fbx> /Game/Meshes"`
   - Test: Würfel 1 × 1 × 2 m in Blender ergibt in Unreal 100 × 100 × 200 cm, Pivot am Boden.
 - `TODO:` Polygon-Budget und Texturauflösung festlegen.
 
